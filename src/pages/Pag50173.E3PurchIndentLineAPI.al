@@ -99,12 +99,25 @@ page 50173 "E3 Purchase Indent Line API"
     }
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    var
+        GSTPerText: Text;
+        GSTPercentage: Decimal;
     begin
         if Rec.HasFilter() then begin
             Rec.Validate("Record Type", Rec."Record Type"::Purchase);
             Rec."Document Type" := Rec."Document Type"::Invoice;
             Rec."Document No." := Rec.GetFilter("Document No.");
         end;
+        GSTPerText := Rec."GST Per";
+        if (StrPos(GSTPerText, '.') > 0) and
+           Evaluate(GSTPercentage, GSTPerText, 9)
+        then begin
+            GSTPerText := DelChr(GSTPerText, '>', '0');
+            GSTPerText := DelChr(GSTPerText, '>', '.');
+            Rec.Validate("GST Per", GSTPerText);
+        end;
+
+        exit(true);
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
