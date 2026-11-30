@@ -105,12 +105,12 @@ page 50164 "E3 HIS Purchase Indent Header"
                 //     ApplicationArea = All;
                 //     Editable = false;
                 // }
-                // field("Location Code"; Rec."Location Code")
-                // {
-                //     ToolTip = 'Specifies the value of the Location Code field';
-                //     ApplicationArea = All;
-                //     Editable = false;
-                // }
+                field("Location Code"; Rec."Location Code")
+                {
+                    ToolTip = 'Specifies the value of the Location Code field';
+                    ApplicationArea = All;
+                    Editable = true;
+                }
                 field("No. of Lines"; Rec."No. of Lines")
                 {
                     ToolTip = 'Specifies the value of the No. of Lines field';

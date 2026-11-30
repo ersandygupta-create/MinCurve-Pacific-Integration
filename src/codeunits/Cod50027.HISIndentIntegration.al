@@ -65,7 +65,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         GSTGroupCode := 'Must have a value';
 
                     HSNSAC.RESET();
-                    HSNSAC.SetRange("GST Group Code", HISPurchaseSaleLine."GST Per");
+                    HSNSAC.SetRange("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     HSNSAC.SETRANGE(Code, HISPurchaseSaleLine."Service Code");
                     IF NOT HSNSAC.FINDFIRST() THEN
                         txtHSNCode := 'Create New HSN Code'
@@ -87,7 +87,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         txtHSNCode := 'HSN Code must not be blank.';
 
                     GSTGroup.RESET();
-                    GSTGroup.SETRANGE(GSTGroup.Code, HISPurchaseSaleLine."GST Per");
+                    GSTGroup.SetRange(Code, NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     IF NOT GSTGroup.FINDFIRST() THEN
                         GSTGroupCode := 'Create New GST Group';
                 END;
@@ -229,7 +229,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         GSTGroupCode := 'GST Group';
 
                     HSNSAC.RESET();
-                    HSNSAC.SetRange("GST Group Code", HISPurchaseSaleLine."GST Per");
+                    HSNSAC.SetRange("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     HSNSAC.SETRANGE(Code, HISPurchaseSaleLine."Service Code");
                     IF NOT HSNSAC.FINDFIRST() THEN
                         txtHSNCodeNew := 'HSN Code New';
@@ -251,7 +251,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         txtHSNCodeNew := 'Must not be Blank';
 
                     GSTGroup.Reset();
-                    GSTGroup.SetRange(Code, HISPurchaseSaleLine."GST Per");
+                    GSTGroup.SetRange(Code, NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     IF NOT GSTGroup.FINDFIRST() THEN
                         GSTGroupCode := 'GST Group';
                 END;
@@ -404,7 +404,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                     PurchLine.Description := COPYSTR(HISPurchaseSaleLine."Item Name", 1, 100);
                     PurchLine.VALIDATE("Line Discount Amount", HISPurchaseSaleLine.Discount);
                     PurchLine."Vendor Item No." := HISPurchaseSaleLine."Item No.";
-                    PurchLine.VALIDATE("GST Group Code", Format(HISPurchaseSaleLine."GST Per", 0, '<Precision,0:0>'));
+                    PurchLine.Validate("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     PurchLine.Validate("HSN/SAC Code", HISPurchaseSaleLine."Service Code");
 
                     PurchLine.INSERT(TRUE);
@@ -472,7 +472,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         GSTGroupCode := 'Must have a value';
 
                     HSNSAC.RESET();
-                    HSNSAC.SetRange("GST Group Code", HISPurchaseSaleLine."GST Per");
+                    HSNSAC.SetRange("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     HSNSAC.SETRANGE(Code, HISPurchaseSaleLine."Service Code");
                     IF NOT HSNSAC.FINDFIRST() THEN
                         txtHSNCode := 'Create New HSN Code'
@@ -494,7 +494,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         txtHSNCode := 'HSN Code must not be blank.';
 
                     GSTGroup.RESET();
-                    GSTGroup.SETRANGE(GSTGroup.Code, HISPurchaseSaleLine."GST Per");
+                    GSTGroup.SetRange(Code, NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     IF NOT GSTGroup.FINDFIRST() THEN
                         GSTGroupCode := 'Create New GST Group';
                 END;
@@ -636,7 +636,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         GSTGroupCode := 'GST Group';
 
                     HSNSAC.RESET();
-                    HSNSAC.SetRange("GST Group Code", HISPurchaseSaleLine."GST Per");
+                    HSNSAC.SetRange("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     HSNSAC.SETRANGE(Code, HISPurchaseSaleLine."Service Code");
                     IF NOT HSNSAC.FINDFIRST() THEN
                         txtHSNCodeNew := 'HSN Code New';
@@ -658,7 +658,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                         txtHSNCodeNew := 'Must not be Blank';
 
                     GSTGroup.Reset();
-                    GSTGroup.SetRange(Code, HISPurchaseSaleLine."GST Per");
+                    GSTGroup.SetRange(Code, NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     IF NOT GSTGroup.FINDFIRST() THEN
                         GSTGroupCode := 'GST Group';
                 END;
@@ -807,7 +807,7 @@ codeunit 50027 "E3 HIS Indent Integration"
                     PurchLine.VALIDATE(PurchLine."Shortcut Dimension 2 Code", HISPurchaseSaleLine."Shortcut Dimension 2 Code");
                     PurchLine.Description := COPYSTR(HISPurchaseSaleLine."Item Name", 1, 100);
                     PurchLine.VALIDATE("Line Discount Amount", HISPurchaseSaleLine.Discount);
-                    PurchLine.VALIDATE("GST Group Code", Format(HISPurchaseSaleLine."GST Per", 0, '<Precision,0:0>'));
+                    PurchLine.Validate("GST Group Code", NormalizeHISGSTGroupCode(HISPurchaseSaleLine."GST Per"));
                     PurchLine.VALIDATE("HSN/SAC Code", HISPurchaseSaleLine."Service Code");
                     PurchLine.VALIDATE(PurchLine."BatchNo", HISPurchaseSaleLine."BatchNo");
                     PurchLine.VALIDATE(PurchLine."ExpiryDate", HISPurchaseSaleLine."ExpiryDate");
@@ -870,6 +870,21 @@ codeunit 50027 "E3 HIS Indent Integration"
                     Message('There is no HIS Entries Pending for the Posting');
             until HISIntegrationSetupLine.Next() = 0;
         end;
+    end;
+
+    local procedure NormalizeHISGSTGroupCode(IncomingGSTPer: Code[20]): Code[20]
+    var
+        GSTRate: Decimal;
+        NormalizedCode: Text;
+    begin
+        if StrPos(IncomingGSTPer, '.') = 0 then
+            exit(IncomingGSTPer);
+        if not Evaluate(GSTRate, IncomingGSTPer, 9) then
+            exit(IncomingGSTPer);
+
+        NormalizedCode := DelChr(IncomingGSTPer, '>', '0');
+        NormalizedCode := DelChr(NormalizedCode, '>', '.');
+        exit(CopyStr(NormalizedCode, 1, MaxStrLen(IncomingGSTPer)));
     end;
 
     var
