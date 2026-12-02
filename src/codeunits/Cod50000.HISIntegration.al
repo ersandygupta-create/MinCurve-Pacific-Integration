@@ -3243,7 +3243,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         HISRevenueLine.SetRange("Record Type", RecordType);
         HISRevenueLine.SetRange("Document Type", DocumentType);
         HISRevenueLine.SETRANGE("Document No.", DocumentNo);
-        HISRevenueLine.SetRange("Package Patient", false);  //Check if not required
+        //HISRevenueLine.SetRange("Package Patient", false);  //Check if not required
         IF HISRevenueLine.FINDFIRST() THEN BEGIN
             REPEAT
                 LineCount += 1;
@@ -3279,7 +3279,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                         RevenueSetup.Reset();
                         RevenueSetup.SetRange("Service/Station Head", HISRevenueHeader."HIS Document Type");
                         RevenueSetup.SetRange("HIS Code", HISRevenueLine."Service Item Code");
-                        RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
+                        //RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
                         if not RevenueSetup.FindFirst() then
                             txtSalesAccount := 'Revenue Account Missing'
                         else
@@ -3416,7 +3416,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         HISRevenueLine.SetRange("Record Type", RecordType);
         HISRevenueLine.SetRange("Document Type", DocumentType);
         HISRevenueLine.SETRANGE("Document No.", DocumentNo);
-        HISRevenueLine.SetRange("Package Patient", false);  //Check if exceluded
+        //HISRevenueLine.SetRange("Package Patient", false);  //Check if exceluded
         IF HISRevenueLine.FINDFIRST() THEN BEGIN
             REPEAT
                 LineCount += 1;
@@ -3455,7 +3455,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                         RevenueSetup.Reset();
                         RevenueSetup.SetRange("Service/Station Head", HISRevenueHeader."HIS Document Type");
                         RevenueSetup.SetRange("HIS Code", HISRevenueLine."Service Item Code");
-                        RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
+                        //RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
                         if not RevenueSetup.FindFirst() then
                             txtSalesAccount := 'Revenue Account Missing'
                         else
@@ -3656,7 +3656,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                 HISRevenueLine.SetRange("Record Type", HISRevenueHeader."Record Type");
                 HISRevenueLine.SetRange("document Type", HISRevenueHeader."document Type");
                 HISRevenueLine.SETRANGE(HISRevenueLine."Document No.", SalesHeader."No.");
-                HISRevenueLine.SetRange("Package Patient", false);
+                //HISRevenueLine.SetRange("Package Patient", false);
                 IF HISRevenueLine.FINDFIRST() THEN
                     REPEAT
                         LineNo += 10000;
@@ -3687,7 +3687,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                 HISRevenueLine.SetRange("Record Type", HISRevenueHeader."Record Type");
                 HISRevenueLine.SetRange("document Type", HISRevenueHeader."document Type");
                 HISRevenueLine.SETRANGE(HISRevenueLine."Document No.", HISRevenueHeader."Document No.");
-                HISRevenueLine.SetRange("Package Patient", false);
+                //HISRevenueLine.SetRange("Package Patient", false);
                 IF HISRevenueLine.FINDFIRST() THEN
                     REPEAT
                         AmountToCustomer += HISRevenueLine."Payor Payable";
@@ -4481,7 +4481,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                 HISRevenueLine.SetRange("Record Type", HISRevenueHeader."Record Type");
                 HISRevenueLine.SetRange("document Type", HISRevenueHeader."document Type");
                 HISRevenueLine.SETRANGE(HISRevenueLine."Document No.", SalesHeader."No.");
-                HISRevenueLine.SetRange("Package Patient", false);
+                //HISRevenueLine.SetRange("Package Patient", false);
                 IF HISRevenueLine.FINDFIRST() THEN
                     REPEAT
                         LineNo += 10000;
@@ -4512,7 +4512,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                 HISRevenueLine.SetRange("Record Type", HISRevenueHeader."Record Type");
                 HISRevenueLine.SetRange("document Type", HISRevenueHeader."document Type");
                 HISRevenueLine.SETRANGE(HISRevenueLine."Document No.", HISRevenueHeader."Document No.");
-                HISRevenueLine.SetRange("Package Patient", false);
+                //HISRevenueLine.SetRange("Package Patient", false);
                 IF HISRevenueLine.FINDFIRST() THEN
                     REPEAT
                         //  AmountToCustomer += HISRevenueLine."Payor Payable";
@@ -4788,7 +4788,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         HISRevenueLine.SetRange("Record Type", LocHISRevenueHeader."Record Type");
         HISRevenueLine.SetRange("Document Type", LocHISRevenueHeader."Document Type");
         HISRevenueLine.SETRANGE("Document No.", LocHISRevenueHeader."Document No.");
-        HISRevenueLine.SetRange("Package Patient", false);  //Check if not required
+        //HISRevenueLine.SetRange("Package Patient", false);  //Check if not required
         IF HISRevenueLine.FINDFIRST() THEN BEGIN
             REPEAT
                 LineCount += 1;
@@ -4824,7 +4824,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                         RevenueSetup.Reset();
                         RevenueSetup.SetRange("Service/Station Head", LocHISRevenueHeader."HIS Document Type");
                         RevenueSetup.SetRange("HIS Code", HISRevenueLine."Service Item Code");
-                        RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
+                        //RevenueSetup.SetRange(Package, HISRevenueLine."Package Patient");
                         if not RevenueSetup.FindFirst() then
                             txtSalesAccount := 'Revenue Account Missing'
                         else
