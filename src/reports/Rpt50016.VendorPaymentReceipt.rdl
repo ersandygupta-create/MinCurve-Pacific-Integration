@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-12-09T06:24:07.4580447Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-12-09T06:56:32.6465534Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -2660,10 +2660,10 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
         <Height>2.64678in</Height>
         <Style />
       </Body>
-      <Width>7.41313in</Width>
+      <Width>7.43619in</Width>
       <Page>
         <PageHeader>
-          <Height>3.35014in</Height>
+          <Height>3.54458in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -3172,10 +3172,10 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Constant">Please find below the payment details.</Value>
+                      <Value>Please find below the payment details. Request you to Kindly account for the same. The payment is subject to TDS (if applicable). </Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
-                        <FontSize>9pt</FontSize>
+                        <FontSize>8pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -3185,7 +3185,7 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
               <Top>2.44313in</Top>
               <Left>0.19158in</Left>
               <Height>0.22951in</Height>
-              <Width>6.95719in</Width>
+              <Width>7.22153in</Width>
               <ZIndex>14</ZIndex>
               <Style>
                 <Border>
@@ -3216,8 +3216,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.9014cm</Top>
-              <Left>0.02736cm</Left>
+              <Top>7.39529cm</Top>
+              <Left>0.08593cm</Left>
               <Height>0.5cm</Height>
               <Width>2.58503cm</Width>
               <ZIndex>15</ZIndex>
@@ -3270,8 +3270,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.9014cm</Top>
-              <Left>2.61858cm</Left>
+              <Top>7.39529cm</Top>
+              <Left>2.67715cm</Left>
               <Height>0.5cm</Height>
               <Width>3.28267cm</Width>
               <ZIndex>16</ZIndex>
@@ -3324,8 +3324,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.89435cm</Top>
-              <Left>5.90125cm</Left>
+              <Top>7.38824cm</Top>
+              <Left>5.95982cm</Left>
               <Height>0.5cm</Height>
               <Width>5.3749cm</Width>
               <ZIndex>17</ZIndex>
@@ -3380,8 +3380,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.89435cm</Top>
-              <Left>11.25667cm</Left>
+              <Top>7.38824cm</Top>
+              <Left>11.31524cm</Left>
               <Height>0.5cm</Height>
               <Width>2.3126cm</Width>
               <ZIndex>18</ZIndex>
@@ -3436,8 +3436,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.9014cm</Top>
-              <Left>13.56928cm</Left>
+              <Top>7.39529cm</Top>
+              <Left>13.62785cm</Left>
               <Height>0.5cm</Height>
               <Width>2.6499cm</Width>
               <ZIndex>19</ZIndex>
@@ -3492,8 +3492,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.9014cm</Top>
-              <Left>16.21695cm</Left>
+              <Top>7.39529cm</Top>
+              <Left>16.27552cm</Left>
               <Height>0.5cm</Height>
               <Width>2.61239cm</Width>
               <ZIndex>20</ZIndex>
@@ -3545,7 +3545,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.39435cm</Top>
+              <Top>7.88824cm</Top>
+              <Left>0.05857cm</Left>
               <Height>0.93862cm</Height>
               <Width>2.61239cm</Width>
               <ZIndex>21</ZIndex>
@@ -3631,8 +3632,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.39787cm</Top>
-              <Left>2.61858cm</Left>
+              <Top>7.89176cm</Top>
+              <Left>2.67715cm</Left>
               <Height>0.9351cm</Height>
               <Width>3.28267cm</Width>
               <ZIndex>22</ZIndex>
@@ -3698,8 +3699,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.39435cm</Top>
-              <Left>5.90125cm</Left>
+              <Top>7.88824cm</Top>
+              <Left>5.95982cm</Left>
               <Height>0.93862cm</Height>
               <Width>5.3749cm</Width>
               <ZIndex>23</ZIndex>
@@ -3754,8 +3755,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>7.4014cm</Top>
-              <Left>11.25667cm</Left>
+              <Top>7.89529cm</Top>
+              <Left>11.31524cm</Left>
               <Height>0.93157cm</Height>
               <Width>2.3126cm</Width>
               <ZIndex>24</ZIndex>
@@ -3810,8 +3811,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>7.40845cm</Top>
-              <Left>13.56928cm</Left>
+              <Top>7.90234cm</Top>
+              <Left>13.62785cm</Left>
               <Height>0.92452cm</Height>
               <Width>2.6499cm</Width>
               <ZIndex>25</ZIndex>
@@ -3866,8 +3867,8 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>7.40845cm</Top>
-              <Left>16.21695cm</Left>
+              <Top>7.90234cm</Top>
+              <Left>16.27552cm</Left>
               <Height>0.92452cm</Height>
               <Width>2.61239cm</Width>
               <ZIndex>26</ZIndex>
@@ -4023,11 +4024,44 @@ First(Fields!TotalPayment.Value), 1)</Hidden>
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
+            <Textbox Name="Textbox23">
+              <rd:DefaultName>Textbox20</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>If you have any concern, request you to get back to concern incharge in Procurement department within 7 Days.</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>2.67264in</Top>
+              <Left>0.19158in</Left>
+              <Height>0.22951in</Height>
+              <Width>7.22153in</Width>
+              <ZIndex>31</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
           </ReportItems>
           <Style />
         </PageHeader>
         <PageFooter>
-          <Height>0.46363in</Height>
+          <Height>0.46364in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
