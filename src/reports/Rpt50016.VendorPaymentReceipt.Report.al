@@ -2,7 +2,7 @@ report 50016 "E3 Vendor - Payment Advice"
 {
     DefaultLayout = RDLC;
     UsageCategory = ReportsAndAnalysis;
-    RDLCLayout = './src/reports/Rpt50016.VendorPaymentReceipt.rdlc';
+    RDLCLayout = './src/reports/Rpt50016.VendorPaymentReceipt.rdl';
     Caption = 'Payment Advice';
 
     dataset
