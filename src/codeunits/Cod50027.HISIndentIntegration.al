@@ -723,6 +723,7 @@ codeunit 50027 "E3 HIS Indent Integration"
     var
         PurchHeader: Record "Sales Header";
         PurchLine: Record "Sales Line";
+        GSTSalesValidation: Codeunit "GST Sales Validation";
         LineNo: Integer;
     begin
         IntegrationSetup.GET;
@@ -820,6 +821,10 @@ codeunit 50027 "E3 HIS Indent Integration"
 
                     PurchLine.INSERT(TRUE);
                 UNTIL HISPurchaseSaleLine.NEXT = 0;
+
+            if PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice then
+                GSTSalesValidation.CallTaxEngineOnSalesHeader(PurchHeader);
+
             HISPurchaseSaleHeader."Create PO" := TRUE;
             HISPurchaseSaleHeader.MODIFY;
 

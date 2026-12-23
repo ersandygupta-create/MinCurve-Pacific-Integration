@@ -10,7 +10,7 @@ page 50165 "E3 HIS Sales Indent List"
     // InsertAllowed = false;
     // DeleteAllowed = false;
     SourceTable = "E3 HIS Indent Header";
-    SourceTableView = sorting("Entry No.") where("Record Type" = Filter(Sales | "Sales Return"), "Document Type" = filter(Invoice | "Credit Memo"));//, "Create PO" = filter(false));
+    SourceTableView = sorting("Entry No.") where("Record Type" = Filter(Sales | "Sales Return"), "Document Type" = filter(Invoice | "Credit Memo"), "Create PO" = filter(false));
     UsageCategory = Lists;
 
     layout
