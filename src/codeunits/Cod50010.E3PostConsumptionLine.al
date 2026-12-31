@@ -41,7 +41,7 @@ codeunit 50010 "E3 Post Consumption Line"
         if HISGLAccountMapping.FindFirst() then
             GenJournalLine.VALIDATE("Bal. Account No.", HISGLAccountMapping."G/L Account No.")
         ELSE
-            Error(DocumentTypeLbl, HISConsumptionEntry."HIS Document Type");
+            Error(DocumentTypeLbl, HISConsumptionEntry."Entry No.");
 
         if HISConsumptionEntry."Shortcut Dimension 1 Code" <> '' then begin
             GenJournalLine.VALIDATE("Location Code", HISConsumptionEntry."Shortcut Dimension 1 Code");
@@ -69,6 +69,7 @@ codeunit 50010 "E3 Post Consumption Line"
             HISConsumptionEntry."Created By" := USERID;
             HISConsumptionEntry."Created Date Time" := CURRENTDATETIME;
             HISConsumptionEntry."General Entries Created" := TRUE;
+            Clear(HISConsumptionEntry."Error Description");
             HISConsumptionEntry.MODIFY();
         end;
         // UNTIL HISConsumptionEntry.NEXT() = 0;

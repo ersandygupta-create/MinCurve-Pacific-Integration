@@ -13,10 +13,18 @@ codeunit 50018 "E3 GRN/Return Scheduler"
     begin
 
         Clear(IntegrationMgmt);
+        if HandleDocumentErrors then
+            IntegrationMgmt.EnablePurchaseDocumentErrorHandling();
         IntegrationMgmt.InitPurchaseOrder(PurHeader."Record Type", PurHeader."Document Type", PurHeader."Document No.")
     end;
 
+    procedure EnableDocumentErrorHandling()
+    begin
+        HandleDocumentErrors := true;
+    end;
+
     var
+        HandleDocumentErrors: Boolean;
         PurHeader: Record "E3 HIS Purchase Header";
         IntegrationMgmt: Codeunit "E3 HIS Integration Mgmt.";
         HISIntegrationSetup: Record "E3 HIS Integartion Setup";

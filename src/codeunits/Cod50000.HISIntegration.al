@@ -1374,6 +1374,17 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                     IF NOT GSTGroup.FINDFIRST() THEN
                         GSTGroupCode := 'Create New GST Group';
                 END;
+
+                if HandlePurchaseDocumentErrors then begin
+                    if txtPurchaseAccount <> '' then
+                        Error('Line %1: %2', HISPurchaseSaleLine."Line No.", txtPurchaseAccount);
+                    if GSTGroupCode <> '' then
+                        Error('Line %1: GST Group Code is missing or invalid (%2).',
+                            HISPurchaseSaleLine."Line No.", HISPurchaseSaleLine."GST Group Code");
+                    if txtHSNCode <> '' then
+                        Error('Line %1: HSN Code %2 is missing or invalid for GST Group Code %3.',
+                            HISPurchaseSaleLine."Line No.", HISPurchaseSaleLine."HSN Code", HISPurchaseSaleLine."GST Group Code");
+                end;
             UNTIL HISPurchaseSaleLine.NEXT() = 0;
 
             HISPurchaseSaleHeader.RESET();
@@ -1381,6 +1392,21 @@ codeunit 50000 "E3 HIS Integration Mgmt."
             HISPurchaseSaleHeader.SetRange("Document Type", HISPurchaseSaleLine."Document Type");
             HISPurchaseSaleHeader.SETRANGE("Document No.", HISPurchaseSaleLine."Document No.");
             IF HISPurchaseSaleHeader.FINDFIRST() THEN begin
+                if HandlePurchaseDocumentErrors then begin
+                    HISPurchaseSaleHeader.TestField("Document No.");
+                    if not (((RecordType = HISPurchaseSaleHeader."Record Type"::GRN) and
+                             (DocumentType = HISPurchaseSaleHeader."Document Type"::Order)) or
+                            ((RecordType = HISPurchaseSaleHeader."Record Type"::"GRN Return") and
+                             (DocumentType = HISPurchaseSaleHeader."Document Type"::"Return Order")))
+                    then
+                        Error('Record Type %1 and Document Type %2 do not form a valid GRN or GRN Return.',
+                            HISPurchaseSaleHeader."Record Type", HISPurchaseSaleHeader."Document Type");
+                    HISPurchaseSaleHeader.TestField("Vendor No.");
+                    RecVendor.Get(HISPurchaseSaleHeader."Vendor No.");
+                    HISPurchaseSaleHeader."Vendor Name" := RecVendor.Name;
+                    if HISPurchaseSaleHeader."No. of Lines" <> LineCount then
+                        Error('Expected %1 integration lines but found %2.', HISPurchaseSaleHeader."No. of Lines", LineCount);
+                end;
                 if HISPurchaseSaleHeader."No. of Lines" <> LineCount then
                     HISPurchaseSaleHeader."Error Description" := 'Line Count Mismatch';
                 IF (HISPurchaseSaleHeader."Vendor Name" = '') OR (txtHSNCode <> '') OR (txtPurchaseAccount <> '') OR (GSTGroupCode <> '') THEN
@@ -1399,8 +1425,11 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                 HISPurchaseSaleLine.SetRange("Record Type", HISPurchaseSaleHeader."Record Type");
                 HISPurchaseSaleLine.SetRange("Document Type", HISPurchaseSaleHeader."Document Type");
                 HISPurchaseSaleLine.SETRANGE("Document No.", HISPurchaseSaleHeader."Document No.");
-                IF NOT HISPurchaseSaleLine.FINDFIRST() THEN
+                IF NOT HISPurchaseSaleLine.FINDFIRST() THEN begin
+                    if HandlePurchaseDocumentErrors then
+                        Error('Integration lines are missing.');
                     HISPurchaseSaleHeader."Error Description" := 'Integration Line is Empty';
+                end;
                 HISPurchaseSaleHeader.MODIFY();
             END;
         END;
@@ -3061,6 +3090,8 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         AllowPostingDate.SetFilter("To Date", '>=%1', DocDate);
 
         if not AllowPostingDate.FindFirst() then begin
+            if HandlePurchaseDocumentErrors then
+                Error('Posting Date %1 is outside the allowed integration date range for setup code %2.', DocDate, '50005');
             message('Document Date %1 is not allowed. Allowed date range not defined for %2.', DocDate, '50005 Table Allow Integration Setup From date and To Date');
             EXIT(TRUE);
         end
@@ -3068,6 +3099,11 @@ codeunit 50000 "E3 HIS Integration Mgmt."
             EXIT(FALSE);
     end;
 
+
+    procedure EnablePurchaseDocumentErrorHandling()
+    begin
+        HandlePurchaseDocumentErrors := true;
+    end;
 
     procedure InitPurchaseOrder(RecordType: Option; DocumentType: Option; DocumentNo: CODE[20])
     var
@@ -3199,7 +3235,10 @@ codeunit 50000 "E3 HIS Integration Mgmt."
                     end;
 
                     PurchHeader.Modify(true);
-                    Commit();
+                    if HandlePurchaseDocumentErrors then
+                        PostPuch.SetSuppressCommit(true)
+                    else
+                        Commit();
                     PostPuch.Run(PurchHeader);
                 end;
             END;
@@ -4426,6 +4465,8 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         IntegrationSetup.testfield("Account No.");
 
         RevenueInvoiceValidation(HISRevenueHeader);
+        if HISRevenueHeader."Error Description" <> '' then
+            exit;
 
         IF not HISRevenueHeader."Create Revenue" THEN BEGIN
             if IntegrationSetup."Revenue/Rev. Cancel Handling" = IntegrationSetup."Revenue/Rev. Cancel Handling"::"Via Invoices" then begin
@@ -4999,6 +5040,7 @@ codeunit 50000 "E3 HIS Integration Mgmt."
         HISPurchaseSaleLine: Record "E3 HIS Purchase Line";
         HISRevenueHeader: Record "E3 HIS Revenue Header";
         DiscGLMapping: Record "E3 HIS GL Accounts Mapping";
+        HandlePurchaseDocumentErrors: Boolean;
         HisIntegrationSetup: Record "E3 HIS Integartion Setup";
         HISRevenueLine: Record "E3 HIS Revenue Line";
         GeneralLedgerSetup: Record "General Ledger Setup";

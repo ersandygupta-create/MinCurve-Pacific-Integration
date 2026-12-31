@@ -4,7 +4,6 @@ codeunit 50005 "E3 Rev./Rev. Ret. Scheduler"
 
     trigger OnRun()
     begin
-        HISIntegrationSetup.Get();
         ProcessData();
     end;
 
@@ -15,20 +14,29 @@ codeunit 50005 "E3 Rev./Rev. Ret. Scheduler"
         if xRevHeader.FindSet() then
             repeat
                 RevHeader := xRevHeader;
-                if HISIntegrationSetup."Rev./Rev.Cancel Direct Post" then begin
-                    Clear(RevPostMgmt);
-                    if RevPostMgmt.Run(RevHeader) then;
-                end else begin
-                    Clear(IntegrationMgmt);
-                    IntegrationMgmt.InitRevenueInvoice(RevHeader."Record Type", RevHeader."Document Type", RevHeader."Document No.");
-                end;
+                Clear(RevPostMgmt);
+                RevPostMgmt.UseSchedulerSetup();
+                ClearLastError();
+                if not RevPostMgmt.Run(RevHeader) then
+                    SaveHeaderError(xRevHeader, GetLastErrorText());
             until xRevHeader.Next() = 0;
     end;
 
+    local procedure SaveHeaderError(SourceHeader: Record "E3 HIS Revenue Header"; ErrorText: Text)
     var
-        HISIntegrationSetup: Record "E3 HIS Integartion Setup";
+        HeaderToUpdate: Record "E3 HIS Revenue Header";
+    begin
+        if HeaderToUpdate.Get(SourceHeader."Entry No.", SourceHeader."Record Type",
+            SourceHeader."Document Type", SourceHeader."Document No.")
+        then begin
+            HeaderToUpdate."Error Description" := CopyStr(ErrorText, 1, MaxStrLen(HeaderToUpdate."Error Description"));
+            HeaderToUpdate.Modify();
+            Commit();
+        end;
+    end;
+
+    var
         xRevHeader: Record "E3 HIS Revenue Header";
         RevHeader: Record "E3 HIS Revenue Header";
-        IntegrationMgmt: Codeunit "E3 HIS Integration Mgmt.";
         RevPostMgmt: Codeunit "E3 Revenue Post Mgmt.";
 }
